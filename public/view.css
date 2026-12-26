@@ -1,0 +1,74 @@
+#views {
+  position: fixed;
+  right: 2.5%;
+  top: 10px;
+  display: flex;
+  gap: 5px;
+  z-index: 120;
+}
+#views button {
+  display: block;
+  width: auto;
+  margin: 0;
+  padding: 7px 11px;
+  border: 1px solid #daba854c;
+  background: #0a1019eb;
+  color: #f3dec0;
+  font: 600 12px/1.2 system-ui;
+  letter-spacing: 0.015em;
+  text-transform: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+#views button:hover,
+#views button:focus-visible {
+  background: #563a21;
+  border-color: #dbba79;
+}
+body #team,
+body #era {
+  top: 53px;
+}
+body:has(#world) header {
+  right: max(320px, 28%);
+  top: 16px;
+}
+body.adventure #menu:not(:empty) {
+  padding-block: 53px 28px;
+}
+#siteInfo {
+  color: #dec69e;
+  line-height: 1.38;
+  font-size: 14px;
+  margin: 8px 0 12px;
+}
+#destination select {
+  width: 100%;
+}
+body.adventure #menu article {
+  margin-block: 12px;
+  width: min(508px, 51vw);
+}
+@media (max-height: 800px) {
+  body.adventure #menu:not(:empty) {
+    padding-block: 22px;
+  }
+  body.adventure #menu article > h1 {
+    font-size: 36px;
+    margin: 6px 0;
+  }
+  body.adventure #menu p {
+    margin: 6px 0;
+    font-size: 14px;
+  }
+  body.adventure #menu label {
+    margin: 5px 0;
+  }
+  body.adventure #menu :is(button, input, select) {
+    padding-block: 8px;
+    margin-block: 3px;
+  }
+  body.adventure #menu .button {
+    margin-top: 6px;
+  }
+}

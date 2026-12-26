@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Parallel Worlds · The Hollow Choir</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/view.css" />
+    <script defer src="/view.js"></script>
+  </head>
+  <body>
+    <canvas id="world"></canvas>
+    <div id="menu"></div>
+    <section id="game" hidden>
+      <div id="shade"></div>
+      <article id="quest"></article>
+      <div id="era"></div>
+      <div id="pins"></div>
+      <div id="prompt"></div>
+      <div id="guide"></div>
+      <div id="chat">
+        <div id="messages"></div>
+        <input
+          id="say"
+          maxlength="150"
+          autocomplete="off"
+          aria-label="Message partner"
+          placeholder="Message your partner…  ↵"
+          hidden
+        />
+      </div>
+      <div id="warning"></div>
+      <div id="pulse"></div>
+    </section>
+    <div id="note" role="status"></div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

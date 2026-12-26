@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Parallel Worlds · Choose your story</title>
+    <script>
+      const code = new URLSearchParams(location.search).get("room");
+      if (code)
+        location.replace(
+          (/^[MR]-/i.test(code) ? "/adventure.html" : "/choir.html") +
+            location.search,
+        );
+    </script>
+    <link rel="stylesheet" href="/adventure.css" />
+  </head>
+  <body class="collection">
+    <div class="top">
+      <div class="brand"><i>✦</i> Parallel Worlds</div>
+      <button id="full">⛶　Fullscreen</button>
+    </div>
+    <main class="gallery">
+      <div class="heading">
+        <span class="eyebrow">Select a story</span>
+        <h1>Choose your world</h1>
+      </div>
+      <section class="cards">
+        <a href="/choir.html" class="card"
+          ><span class="cover choir"></span><small>01　 /　 Campaign</small>
+          <div>
+            <b>2 PLAYERS</b>
+            <h2>The Hollow Choir</h2>
+            <p>
+              Share the clues. Evade the antlered hunter across 20 chapters.
+            </p>
+            <strong>Enter campaign　→</strong>
+          </div></a
+        >
+        <a href="/adventure.html?mode=four" class="card"
+          ><span class="cover four"></span
+          ><small>02　 /　 Elemental co-op</small>
+          <div>
+            <b>4 PLAYERS</b>
+            <h2>Four Realities</h2>
+            <p>Rebuild the sky engine before the four worlds drift apart.</p>
+            <strong>Enter the rift　→</strong>
+          </div></a
+        >
+        <a href="/adventure.html?mode=house" class="card"
+          ><span class="cover house"></span
+          ><small>03　 /　 Survival horror</small>
+          <div>
+            <b>2–6 PLAYERS</b>
+            <h2>Haunted Mansion</h2>
+            <p>Five haunted locations. Watch your light. Get everyone out.</p>
+            <strong>Enter the estate　→</strong>
+          </div></a
+        >
+      </section>
+      <form id="quick">
+        <span>Have a room code?</span
+        ><input
+          id="key"
+          aria-label="Room code"
+          required
+          maxlength="7"
+          placeholder="CODE"
+        /><button>Join　→</button>
+      </form>
+    </main>
+    <script>
+      document.querySelector("#full").onclick = () =>
+        document.fullscreenElement
+          ? document.exitFullscreen()
+          : document.documentElement.requestFullscreen();
+      document.addEventListener(
+        "fullscreenchange",
+        () =>
+          (document.querySelector("#full").textContent =
+            document.fullscreenElement
+              ? "⛶　Exit fullscreen"
+              : "⛶　Fullscreen"),
+      );
+      window.addEventListener("keydown", (e) => {
+        if (
+          e.code === "KeyG" &&
+          !e.repeat &&
+          !e.ctrlKey &&
+          !e.metaKey &&
+          !e.altKey &&
+          e.target.tagName !== "INPUT"
+        )
+          document.querySelector("#full").click();
+      });
+      document.querySelector("#quick").onsubmit = (e) => {
+        e.preventDefault();
+        location.href =
+          "/?room=" +
+          encodeURIComponent(
+            document.querySelector("#key").value.trim().toUpperCase(),
+          );
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Parallel Worlds</title>
+    <link rel="stylesheet" href="/adventure.css" />
+    <link rel="stylesheet" href="/view.css" />
+    <script defer src="/view.js"></script>
+  </head>
+  <body class="adventure">
+    <canvas id="stage"></canvas>
+    <section id="hud" hidden>
+      <div class="shade"></div>
+      <div id="objective"></div>
+      <div id="team"></div>
+      <div id="alarm"></div>
+      <div id="reticle"></div>
+      <div id="prompt"></div>
+      <div id="keys"></div>
+      <div id="chat">
+        <div id="feed"></div>
+        <input
+          id="line"
+          maxlength="140"
+          placeholder="Message your team · Enter"
+          hidden
+        />
+      </div>
+      <div id="atlas" hidden>
+        <canvas id="map" width="660" height="560"></canvas>
+        <article id="book"></article>
+      </div>
+      <canvas id="radar" width="220" height="220"></canvas>
+      <div id="stats"></div>
+      <div id="light"></div>
+    </section>
+    <div id="menu"></div>
+    <div id="toast"></div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="/adventure.js"></script>
+  </body>
+</html>
