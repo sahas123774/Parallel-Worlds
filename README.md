@@ -2,6 +2,8 @@
 
 Three online co-op adventures for PC. Choose a mode, create a room and share the invite with your team. Everyone needs a keyboard, mouse and WebGL 2 browser. Use Enter for text chat. For the Windows launcher and server setup, see [Running and hosting](HOSTING.md).
 
+To Play: https://parallel-worlds-game.onrender.com
+
 **C** switches between first person and a camera behind your character. Your choice is local. The camera moves closer at walls and closed doors. **G** toggles fullscreen on every screen. Press Esc to free your mouse for the buttons. Browser navigation can end fullscreen, so press G again after opening a mode if needed.
 
 ![Four Realities and Haunted Mansion](public/modes.png)
